@@ -1,5 +1,5 @@
 from django.urls import path
-from django.conf.urls import url
+from django.urls import re_path
 from .views import *
 
 app_name = 'core'
@@ -18,13 +18,13 @@ urlpatterns = [
     path('My/Boutiques', myboutiks, name="myboutiks"),
     path('My/Produits/', myproducts, name="myprods"),
     path('Ajouter/boutiques/', AddBoutikView.as_view(), name='addboutiks'),
-    url(r'^Boutik/(?P<pk>[0-9]+)/update/$', BoutikUpdateView.as_view(), name='boutiks_update'),
-    url(r'^Boutik/(?P<pk>[0-9]+)/delete/$', BoutikDeleteView.as_view(), name='boutiks_delete'),
+    re_path(r'^Boutik/(?P<pk>[0-9]+)/update/$', BoutikUpdateView.as_view(), name='boutiks_update'),
+    re_path(r'^Boutik/(?P<pk>[0-9]+)/delete/$', BoutikDeleteView.as_view(), name='boutiks_delete'),
      path('Ajouter/Produits/', AddProductView.as_view(), name='addproducts'),
-    url(r'^Product/(?P<pk>[0-9]+)/update/$', ProductUpdateView.as_view(), name='products_update'),
-    url(r'^Product/(?P<pk>[0-9]+)/delete/$', ProductDeleteView.as_view(), name='products_delete'),
-    url(r'^(?P<year>\d{4})/(?P<month>\d{2})/(?P<day>\d{2})/'r'(?P<boutik>[-\w]+)/$', boutik_detail, name='boutik_detail'),
-    url(r'^(?P<year>\d{4})/(?P<month>\d{2})/(?P<day>\d{2})/'r'(?P<itemse>[-\w]+)/seller/$', itemse_detail, name='itemse_detail'),
+    re_path(r'^Product/(?P<pk>[0-9]+)/update/$', ProductUpdateView.as_view(), name='products_update'),
+    re_path(r'^Product/(?P<pk>[0-9]+)/delete/$', ProductDeleteView.as_view(), name='products_delete'),
+    re_path(r'^(?P<year>\d{4})/(?P<month>\d{2})/(?P<day>\d{2})/'r'(?P<boutik>[-\w]+)/$', boutik_detail, name='boutik_detail'),
+    re_path(r'^(?P<year>\d{4})/(?P<month>\d{2})/(?P<day>\d{2})/'r'(?P<itemse>[-\w]+)/seller/$', itemse_detail, name='itemse_detail'),
     path('About/', about, name='about'),
     path('Contact/', contact, name='contact'),
     path('Aide/', aide, name="aide"),
