@@ -2,7 +2,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
-from django.conf.urls import url
+from django.urls import re_path
 from django.conf.urls.i18n import i18n_patterns
 
 # Ici les urls pour les pages qu'on ne veux pas traduire
@@ -16,7 +16,7 @@ urlpatterns = i18n_patterns(
     path('', include('core.urls', namespace='core')),
     path('paypal/', include('paypal.standard.ipn.urls')),
     path('accounts/', include('allauth.urls')),
-    url(r'^oauth/', include('social_django.urls', namespace='social')),  # <--
+    re_path(r'^oauth/', include('social_django.urls', namespace='social')),  # <--
     path('admin/', admin.site.urls)
 )
 
